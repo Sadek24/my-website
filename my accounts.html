@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>اهلا بك</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: #e0e0e0;
+      text-align: center;
+      background: #0d0d0d;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(26, 26, 26, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      width: 70%;
+      margin: auto;
+      box-shadow: 0 0 35px rgba(0,0,0,0.7);
+      border: 1px solid #333;
+      margin-top: 100px; /* فقط لتظهر داخليًا */
+    }
+    h1 {
+      color: #4dd0e1;
+      font-size: 60px;
+      animation: pulse 2s infinite alternate;
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      100% {transform: scale(1.05);}
+    }
+    p.subtitle {
+      color: #81d4fa;
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    .social-links {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+    .social-links a {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #262626;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid #333;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      background: #333;
+      box-shadow: 0 0 15px #4dd0e1, 0 0 25px #4dd0e1, 0 0 35px #4dd0e1;
+      transform: scale(1.1);
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="card">
+  <h1>اهلا بك</h1>
+  <p class="subtitle">انا صادق طالب اعلام الي<br>اذا اردت التواصل معي فقط راسلني هنا</p>
+
+  <div class="social-links">
+    <a href="https://www.instagram.com/sadek.mhn" target="_blank">
+      <img class="icon" src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+      Instagram
+    </a>
+    <a href="https://t.me/sadek_mhn" target="_blank">
+      <img class="icon" src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram">
+      Telegram
+    </a>
+    <a href="https://www.tiktok.com/@sade_k25" target="_blank">
+      <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046122.png" alt="TikTok">
+      TikTok
+    </a>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  const particles = [];
+  const particleCount = 80;
+
+  // إعداد الجزيئات
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: Math.random() * 4 + 1,
+      speedX: (Math.random() - 0.5) * 0.5,
+      speedY: (Math.random() - 0.5) * 0.5,
+    });
+  }
+
+  // تحديث حجم canvas عند تغيير حجم النافذة
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  // حركة الجزيئات
+  function updateParticles(mouseX, mouseY) {
+    particles.forEach(p => {
+      // تأثير الجاذبية العكسي بحسب موقع الماوس
+      const dx = p.x - mouseX;
+      const dy = p.y - mouseY;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const force = Math.min(150 / dist, 0.5);
+
+      p.x += p.speedX + dx * force * 0.01;
+      p.y += p.speedY + dy * force * 0.01;
+
+      // إعادة الجزيئات إذا خرجت من الشاشة
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+    });
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(77, 208, 225, 0.7)';
+      ctx.fill();
+    });
+  }
+
+  let mouseX = w / 2;
+  let mouseY = h / 2;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animate() {
+    updateParticles(mouseX, mouseY);
+    drawParticles();
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
